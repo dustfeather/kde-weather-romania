@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 Catalin Teodorescu
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: check.sh
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build CI image
+        run: docker build --tag kde-weather-romania-ci ci/
+
+      # The same gate the pre-push hook runs. The live ANM query stays off:
+      # an outage or feed change upstream should not fail an unrelated PR.
+      # Running as the runner's user keeps the build files it writes removable.
+      - name: Run checks
+        run: >-
+          docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp
+          --volume "$PWD:/src" --workdir /src kde-weather-romania-ci
+          bash -c 'git config --global --add safe.directory /src && scripts/check.sh'

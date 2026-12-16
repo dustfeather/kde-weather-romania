@@ -24,6 +24,10 @@ clang-format --dry-run --Werror "${cxx[@]}"
 step "shellcheck"
 shellcheck "${shell[@]}"
 
+step "actionlint"
+# actionlint quietly skips its shell checks when shellcheck is missing; the step above already required it.
+actionlint
+
 step "configure"
 cmake -S . -B "$build" -DCMAKE_BUILD_TYPE=Debug -DANM_WERROR=ON -DBUILD_TESTING=ON >/dev/null
 

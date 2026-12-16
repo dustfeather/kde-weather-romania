@@ -61,9 +61,11 @@ The feed parsing lives in `src/anmdata.*` and has no network or Plasma state,
 so it is unit-tested against responses saved in `tests/data/`. `src/ion_anm.*`
 handles the network requests and the conversion to Plasma's types.
 
-Run the full quality gate (clang-format, shellcheck, a `-Werror` build,
-clang-tidy and the tests) with the commands below. It also needs
-`sudo apt install clang-format clang-tidy shellcheck qt6-base-dev`.
+Run the full quality gate (clang-format, shellcheck, actionlint, a `-Werror`
+build, clang-tidy and the tests) with the commands below. It also needs
+`sudo apt install clang-format clang-tidy shellcheck qt6-base-dev` and the
+[actionlint](https://github.com/rhysd/actionlint/releases) binary. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for the full workflow.
 
 ```sh
 scripts/check.sh
