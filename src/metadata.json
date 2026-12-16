@@ -1,0 +1,11 @@
+{
+    "Comment": "Hourly station observations and a 5-day forecast for 10 Romanian cities",
+    "KPlugin": {
+        "Description": "Weather data from the Romanian National Meteorological Administration (ANM)",
+        "Description[ro]": "Date meteo de la Administratia Nationala de Meteorologie (ANM)",
+        "Icon": "noneyet",
+        "Name": "ANM Romania",
+        "Name[ro]": "ANM Romania"
+    },
+    "Quality": 1
+}

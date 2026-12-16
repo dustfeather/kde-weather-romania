@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Catalin Teodorescu
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Enable once per clone:  git config core.hooksPath .githooks
+
+set -euo pipefail
+
+root="$(git rev-parse --show-toplevel)"
+
+# The checks run on the working tree, so it must match what is being pushed.
+if ! git -C "$root" diff --quiet HEAD -- || [ -n "$(git -C "$root" ls-files --others --exclude-standard -- src tests scripts .githooks CMakeLists.txt)" ]; then
+    echo "pre-push: uncommitted changes in the working tree; commit or stash them so the checks test what you push." >&2
+    exit 1
+fi
+
+exec "$root/scripts/check.sh"
