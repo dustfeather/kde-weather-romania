@@ -7,10 +7,23 @@
 set -euo pipefail
 
 root="$(git rev-parse --show-toplevel)"
+head="$(git -C "$root" rev-parse HEAD)"
+zero="0000000000000000000000000000000000000000"
 
-# The checks run on the working tree, so it must match what is being pushed.
-if ! git -C "$root" diff --quiet HEAD -- || [ -n "$(git -C "$root" ls-files --others --exclude-standard -- src tests scripts .githooks CMakeLists.txt)" ]; then
-    echo "pre-push: uncommitted changes in the working tree; commit or stash them so the checks test what you push." >&2
+# The checks run on the working tree, so every pushed commit must be the
+# checked-out one. git sends "<local ref> <local sha> <remote ref> <remote sha>" per ref.
+while read -r local_ref local_sha _remote_ref _remote_sha; do
+    if [ "$local_sha" = "$zero" ]; then
+        continue # deleting a remote ref: nothing to check
+    fi
+    if [ "$local_sha" != "$head" ]; then
+        echo "pre-push: $local_ref is not the checked-out commit; check it out and push it from there so the checks test what you push." >&2
+        exit 1
+    fi
+done
+
+if ! git -C "$root" diff --quiet HEAD -- || [ -n "$(git -C "$root" ls-files --others --exclude-standard)" ]; then
+    echo "pre-push: uncommitted or untracked files in the working tree; commit or stash them so the checks test what you push." >&2
     exit 1
 fi
 
