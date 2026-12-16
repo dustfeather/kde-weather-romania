@@ -1,0 +1,20 @@
+name: Feature request
+description: Suggest something the provider should show or do.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you want to do
+      description: Describe what you are trying to do and what is in the way, before any particular solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+  - type: textarea
+    id: data-source
+    attributes:
+      label: Where the data comes from
+      description: The plugin can only show what ANM publishes. If this needs data the two current feeds lack, link the ANM page or endpoint that has it.

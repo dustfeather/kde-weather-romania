@@ -1,0 +1,60 @@
+name: Bug report
+description: The provider crashes, shows nothing, or shows data in the wrong place.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If the widget stopped working for every station at once, ANM probably changed its feed. Use the "ANM feed changed" template instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected to see.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Search for "sibiu" in the widget's Location settings
+        2. Pick "Sibiu, Romania"
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: station
+    attributes:
+      label: Station
+      description: The station name exactly as the widget shows it.
+      placeholder: Bucuresti Baneasa, Romania
+  - type: input
+    id: plasma-version
+    attributes:
+      label: Plasma version
+      description: Output of `plasmashell --version`.
+      placeholder: plasmashell 6.7.5
+    validations:
+      required: true
+  - type: input
+    id: distro
+    attributes:
+      label: Distribution
+      placeholder: Kubuntu 26.10
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Plugin commit
+      description: Output of `git rev-parse --short HEAD` in the clone you installed from.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Debug log
+      description: |
+        Run `QT_LOGGING_RULES="org.kde.weather.ion.anm.debug=true" plasmashell --replace`, reproduce the problem, and paste the lines that mention "anm".
+      render: text

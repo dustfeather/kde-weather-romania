@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/dustfeather/kde-weather-romania/security/advisories/new
+    about: Report it privately, never in a public issue.
+  - name: Wrong weather data
+    url: https://www.meteoromania.ro/
+    about: Forecast and observation values come from ANM as published. Report inaccurate data to ANM.

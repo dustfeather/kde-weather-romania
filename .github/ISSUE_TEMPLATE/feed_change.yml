@@ -1,0 +1,44 @@
+name: ANM feed changed
+description: Data stopped loading or is misread, and ANM's response looks different.
+labels: [anm-feed]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ANM does not document its feeds, so a format change breaks parsing. A copy of the response you got is the most useful part of this report.
+  - type: dropdown
+    id: endpoint
+    attributes:
+      label: Endpoint
+      options:
+        - starea-vremii (current conditions)
+        - prognoza-orase (forecast)
+        - Both
+    validations:
+      required: true
+  - type: textarea
+    id: symptom
+    attributes:
+      label: What the widget shows
+      description: For example "no stations found", a missing forecast, wrong icons, or values in the wrong field.
+    validations:
+      required: true
+  - type: textarea
+    id: response
+    attributes:
+      label: Response excerpt
+      description: |
+        Run `curl -s https://www.meteoromania.ro/wp-json/meteoapi/v2/starea-vremii` (or `prognoza-orase`) and paste a part that shows the change, such as one station or one city.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: response-file
+    attributes:
+      label: Full response
+      description: Optional. Drag the saved file here (`curl -s <url> -o anm.json`); the excerpt field above cannot take attachments.
+  - type: input
+    id: commit
+    attributes:
+      label: Plugin commit
+      description: Output of `git rev-parse --short HEAD` in the clone you installed from.

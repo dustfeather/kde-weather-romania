@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 Catalin Teodorescu
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Version updates. The C++ dependencies (Qt, KF6, Plasma) come from Ubuntu's
+# archive through ci/Dockerfile: they follow the base image digest tracked
+# here, plus whatever the archive ships when CI rebuilds the image.
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    # Always "/": Dependabot reads .github/workflows/ from the repo root.
+    directory: "/"
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
+      - github-actions
+    groups:
+      actions:
+        patterns:
+          - "*"
+
+  - package-ecosystem: docker
+    directory: "/ci"
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
+      - docker
