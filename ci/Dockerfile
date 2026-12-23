@@ -5,7 +5,7 @@
 # headers, which no GitHub-hosted runner image ships, so CI runs here.
 # Dependabot keeps the base image digest current; the apt packages are not
 # pinned and move to the newest archive version on every image build.
-FROM ubuntu:26.10@sha256:29ac5e68db830ab61b7d77c1ffdb78c73f0631de88a5d77bf4399868f64f38dd
+FROM ubuntu:27.04@sha256:b64697216c22662a1a233b17efe743e2776cc7f2f01dfa708741ecff17e263a1
 
 ENV DEBIAN_FRONTEND=noninteractive
 
